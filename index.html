@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#0d0d14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ProposalMgr">
 <link rel="manifest" href="manifest.json">
 <title>Proposal Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,83 +18,146 @@
 <!-- ── SPLASH ── -->
 <div id="splash">
   <div class="splash-inner">
-    <div class="splash-icon">✦</div>
-    <h1>Proposal<br>Manager</h1>
-    <p class="splash-sub">Offline-ready · OCR-powered</p>
+    <div class="splash-logo">
+      <svg viewBox="0 0 48 48" fill="none">
+        <rect x="6" y="4" width="28" height="36" rx="3" fill="#1e1e2e" stroke="#c8ff57" stroke-width="1.5"/>
+        <rect x="14" y="4" width="20" height="6" rx="2" fill="#0d0d14" stroke="#c8ff57" stroke-width="1.5"/>
+        <line x1="13" y1="18" x2="28" y2="18" stroke="#c8ff57" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="13" y1="24" x2="28" y2="24" stroke="#6e6e88" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="13" y1="30" x2="22" y2="30" stroke="#6e6e88" stroke-width="1.2" stroke-linecap="round"/>
+        <circle cx="38" cy="38" r="8" fill="#c8ff57"/>
+        <path d="M34.5 38l2.5 2.5 4.5-4.5" stroke="#0d0d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>Proposal<br><em>Manager</em></h1>
+    <p class="splash-sub">OCR · Offline · Organized</p>
+    <div class="splash-dots">
+      <span></span><span></span><span></span>
+    </div>
   </div>
 </div>
 
-<!-- ── APP SHELL ── -->
+<!-- ── APP ── -->
 <div id="app" class="hidden">
 
   <!-- LIST VIEW -->
   <div id="view-list" class="view active">
-    <header class="top-bar">
-      <h1 class="app-title">Proposals</h1>
-      <span class="proposal-count" id="proposal-count">0</span>
-    </header>
-    <div class="search-wrap sticky">
-      <div class="search-box">
-        <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
-        <input type="search" id="search-input" placeholder="Search name or text…" autocomplete="off">
-        <button class="search-clear hidden" id="search-clear" aria-label="Clear">✕</button>
+
+    <!-- Hero header -->
+    <div class="list-hero">
+      <div class="hero-top">
+        <div class="hero-brand">
+          <div class="hero-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="2" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="7" y="2" width="6" height="3" rx="1" fill="currentColor" stroke="currentColor" stroke-width="1"/>
+              <line x1="6.5" y1="9" x2="13.5" y2="9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="6.5" y1="12" x2="13.5" y2="12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="6.5" y1="15" x2="10" y2="15" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="hero-title">Proposals</div>
+            <div class="hero-subtitle">Manage &amp; extract</div>
+          </div>
+        </div>
+        <div class="hero-count-wrap">
+          <span class="hero-count" id="proposal-count">0</span>
+          <span class="hero-count-label">total</span>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar" id="stats-bar">
+        <div class="stat-pill" id="stat-with-image">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/><circle cx="5.5" cy="7" r="1.5" fill="currentColor"/><path d="M1 11l4-3 3 3 2-2 4 3" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+          <span id="stat-image-count">0</span> with image
+        </div>
+        <div class="stat-pill" id="stat-with-ocr">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <span id="stat-ocr-count">0</span> with text
+        </div>
+        <div class="stat-pill" id="stat-with-table">
+          <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2"/><line x1="1" y1="6" x2="15" y2="6" stroke="currentColor" stroke-width="1"/><line x1="1" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1"/><line x1="6" y1="1" x2="6" y2="15" stroke="currentColor" stroke-width="1"/></svg>
+          <span id="stat-table-count">0</span> with table
+        </div>
       </div>
     </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" class="search-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="22" y2="22"/></svg>
+        <input type="search" id="search-input" placeholder="Search name or extracted text…" autocomplete="off">
+        <button class="search-clear hidden" id="search-clear">✕</button>
+      </div>
+    </div>
+
+    <!-- List -->
     <div id="proposal-list" class="proposal-list"></div>
     <div id="empty-state" class="empty-state hidden">
-      <div class="empty-icon">◻</div>
-      <p>No proposals yet.<br>Tap <strong>+</strong> to create one.</p>
+      <div class="empty-art">
+        <svg viewBox="0 0 80 80" fill="none">
+          <rect x="15" y="10" width="36" height="46" rx="4" stroke="#2a2a3e" stroke-width="2"/>
+          <rect x="22" y="10" width="14" height="7" rx="2" fill="#0d0d14" stroke="#2a2a3e" stroke-width="1.5"/>
+          <line x1="22" y1="24" x2="42" y2="24" stroke="#2a2a3e" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="22" y1="31" x2="42" y2="31" stroke="#2a2a3e" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="22" y1="38" x2="34" y2="38" stroke="#2a2a3e" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="56" cy="56" r="14" fill="#1a1a28" stroke="#c8ff57" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="56" y1="50" x2="56" y2="62" stroke="#c8ff57" stroke-width="2" stroke-linecap="round"/>
+          <line x1="50" y1="56" x2="62" y2="56" stroke="#c8ff57" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>No proposals yet</h3>
+      <p>Tap the <strong>+</strong> button to create<br>your first proposal.</p>
     </div>
-    <button class="fab" id="fab-add" aria-label="Add proposal">+</button>
-  </div>
 
-  <!-- EDIT / CREATE VIEW -->
+    <button class="fab" id="fab-add" aria-label="Add proposal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </div><!-- /view-list -->
+
+  <!-- EDIT VIEW -->
   <div id="view-edit" class="view">
     <header class="top-bar">
-      <button class="icon-btn back-btn" id="back-btn" aria-label="Back">←</button>
-      <h1 class="app-title" id="edit-title">New Proposal</h1>
+      <button class="icon-btn" id="back-btn">←</button>
+      <h1 class="bar-title" id="edit-title">New Proposal</h1>
       <button class="save-btn" id="save-btn">Save</button>
     </header>
-
     <div class="form-scroll">
 
-      <!-- Name -->
       <section class="form-section">
         <label class="field-label">Proposal Name</label>
-        <input type="text" id="field-name" class="field-input" placeholder="Enter proposal name…" autocomplete="off">
+        <input type="text" id="field-name" class="field-input" placeholder="Enter proposal name…">
       </section>
 
-      <!-- Date -->
       <section class="form-section">
         <label class="field-label">Date</label>
         <div class="date-row">
           <label class="toggle-wrap">
             <input type="checkbox" id="date-toggle" class="toggle-input">
-            <span class="toggle-track">
-              <span class="toggle-thumb"></span>
-            </span>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
             <span class="toggle-label" id="toggle-label">Not Fixed</span>
           </label>
           <input type="date" id="field-date" class="field-input date-input hidden">
         </div>
       </section>
 
-      <!-- Image / OCR -->
       <section class="form-section">
-        <label class="field-label">Image & OCR</label>
+        <label class="field-label">Image &amp; OCR</label>
         <div class="image-actions">
           <label class="img-btn" for="file-upload">
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Upload
             <input type="file" id="file-upload" accept="image/*" class="hidden">
           </label>
           <label class="img-btn" for="camera-capture">
-            <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             Camera
             <input type="file" id="camera-capture" accept="image/*" capture="environment" class="hidden">
           </label>
           <button class="img-btn danger hidden" id="clear-image-btn">
-            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
             Clear
           </button>
         </div>
@@ -103,31 +166,29 @@
         </div>
         <div id="ocr-status" class="ocr-status hidden">
           <div class="ocr-spinner"></div>
-          <span>Extracting text…</span>
+          <span>Loading OCR engine…</span>
         </div>
         <div id="ocr-error" class="ocr-error hidden">⚠ OCR failed. You can type text manually below.</div>
         <label class="field-label mt">Extracted Text</label>
-        <textarea id="field-ocr" class="field-ocr" placeholder="OCR text will appear here. You can also type or edit manually…"></textarea>
+        <textarea id="field-ocr" class="field-ocr" placeholder="OCR text will appear here, or type manually…"></textarea>
       </section>
 
-      <!-- Table link -->
       <section class="form-section">
         <label class="field-label">Division Table</label>
         <button class="table-link-btn" id="open-table-btn">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-          Edit 30-row Table
-          <span class="chevron">›</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          Edit 30-row Table <span class="chevron">›</span>
         </button>
       </section>
 
-    </div><!-- /form-scroll -->
+    </div>
   </div><!-- /view-edit -->
 
   <!-- TABLE VIEW -->
   <div id="view-table" class="view">
     <header class="top-bar">
-      <button class="icon-btn back-btn" id="table-back-btn" aria-label="Back">←</button>
-      <h1 class="app-title">Division Table</h1>
+      <button class="icon-btn" id="table-back-btn">←</button>
+      <h1 class="bar-title">Division Table</h1>
       <button class="save-btn" id="table-save-btn">Done</button>
     </header>
     <div class="table-scroll">
@@ -148,29 +209,24 @@
   <!-- DETAIL VIEW -->
   <div id="view-detail" class="view">
     <header class="top-bar">
-      <button class="icon-btn back-btn" id="detail-back-btn" aria-label="Back">←</button>
-      <h1 class="app-title" id="detail-title">Proposal</h1>
-      <button class="icon-btn" id="detail-edit-btn" aria-label="Edit">✎</button>
+      <button class="icon-btn" id="detail-back-btn">←</button>
+      <h1 class="bar-title" id="detail-title">Proposal</h1>
+      <button class="icon-btn" id="detail-edit-btn" style="font-size:18px">✎</button>
     </header>
     <div class="detail-scroll">
       <div class="detail-card">
-        <div class="detail-meta">
-          <span class="detail-date" id="detail-date"></span>
-        </div>
+        <span class="detail-date-badge" id="detail-date"></span>
         <h2 class="detail-name" id="detail-name"></h2>
         <div class="detail-divider"></div>
-        <p class="detail-label">Image</p>
-        <div id="detail-image-wrap" class="image-preview-wrap hidden" style="margin-bottom:0">
+        <div id="detail-image-wrap" class="image-preview-wrap hidden" style="margin-bottom:16px">
           <img id="detail-image" class="image-preview" alt="Proposal image">
         </div>
-        <div class="detail-divider"></div>
         <p class="detail-label">Extracted Text</p>
         <div class="detail-ocr" id="detail-ocr"></div>
         <div class="detail-divider"></div>
         <button class="table-link-btn" id="detail-table-btn">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
-          View Division Table
-          <span class="chevron">›</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          View Division Table <span class="chevron">›</span>
         </button>
       </div>
       <button class="delete-btn" id="detail-delete-btn">Delete Proposal</button>
@@ -179,9 +235,9 @@
 
 </div><!-- /app -->
 
-<!-- Toast -->
 <div id="toast" class="toast hidden"></div>
 
+<!-- Tesseract.js v5 with workerBlobURL fix for Android -->
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="app.js"></script>
 </body>
