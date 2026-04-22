@@ -2,7 +2,7 @@
    PROPOSAL MANAGER — sw.js  (Service Worker)
    ══════════════════════════════════════════════ */
 
-const CACHE_NAME = 'proposal-manager-v1';
+const CACHE_NAME = 'proposal-manager-v2';
 
 const STATIC_ASSETS = [
   './',
@@ -11,7 +11,6 @@ const STATIC_ASSETS = [
   './app.js',
   './manifest.json',
   'https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js',
 ];
 
 // ── INSTALL: cache static assets ────────────────
@@ -20,9 +19,7 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME).then(cache => {
       // Cache local assets immediately; external assets best-effort
       const localAssets = ['./', './index.html', './style.css', './app.js', './manifest.json'];
-      const externalAssets = [
-        'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js',
-      ];
+      const externalAssets = [];
 
       return cache.addAll(localAssets).then(() =>
         Promise.allSettled(externalAssets.map(url =>
@@ -56,7 +53,11 @@ self.addEventListener('fetch', event => {
   if (url.protocol === 'chrome-extension:') return;
 
   // For Tesseract CDN worker scripts — cache aggressively
-  if (url.hostname === 'cdnjs.cloudflare.com' || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+  if (
+  url.hostname === 'cdn.jsdelivr.net' ||
+  url.hostname === 'fonts.googleapis.com' ||
+  url.hostname === 'fonts.gstatic.com'
+) {
     event.respondWith(
       caches.match(request).then(cached => {
         if (cached) return cached;
